@@ -39,6 +39,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
+    "check": "npm test",
     "test": "node --test"
   },
   "keywords": [
