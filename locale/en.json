@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Long screenshot",
+    "description": "Splits an over-long screenshot into DSH-acceptable slices before the prompt is admitted, instead of rejecting the image."
+  }
+}

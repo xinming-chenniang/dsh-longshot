@@ -15,7 +15,8 @@
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "dsh": {
     "engines": {
@@ -36,7 +37,9 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "locale",
+    "./assets/icon-180.png"
   ],
   "scripts": {
     "check": "npm test",
@@ -48,5 +51,6 @@
     "deepseek-harness",
     "attachment",
     "screenshot"
-  ]
+  ],
+  "icon": "./assets/icon-180.png"
 }
