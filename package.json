@@ -16,7 +16,8 @@
   "exports": {
     ".": "./lib/index.js",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json"
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon-180.png"
   },
   "dsh": {
     "engines": {
