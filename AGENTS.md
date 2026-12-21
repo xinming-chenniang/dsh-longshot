@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 版本 **0.1.3（本地 dev，未发布；npm 上最新仍是 0.1.2）**，仓库公开；安装用 `dsh plugin add dsh-longshot`
+- 版本 **0.1.3（2026-12-22 已发 npm + tag/Release；npm latest = 0.1.3）**，仓库公开；安装用 `dsh plugin add dsh-longshot`
   （GitHub 源 / Release tarball 仍作为备选通道）。
 - 测试：`node --test` → 32/32（`test-fixtures/longshot.mjs` 首次运行生成 1280×12719 长图，
   不依赖本机文件）
