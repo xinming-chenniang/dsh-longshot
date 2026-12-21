@@ -124,12 +124,27 @@ test('服务缺失时不抛错，只是不激活', () => {
 })
 
 test('normalizeConfig 把非法值回落成默认值', () => {
-  const config = normalizeConfig({ maxDimension: -1, maxPixels: 'big', overlap: -5, maxSlices: 0, enabled: 0 })
+  const config = normalizeConfig({
+    maxDimension: -1,
+    maxPixels: 'big',
+    overlap: -5,
+    maxSlices: 0,
+    longAspectRatio: -2,
+    maxAdmissionDimension: 0,
+    maxAdmissionPixels: 'x',
+    maxAdmissionBytes: -1,
+    enabled: 0,
+  })
   assert.equal(config.maxDimension, 8192)
   assert.equal(config.maxPixels, 4194304)
   assert.equal(config.overlap, 48)
   assert.equal(config.maxSlices, 18)
+  assert.equal(config.longAspectRatio, 3)
+  assert.equal(config.maxAdmissionDimension, 65535)
+  assert.equal(config.maxAdmissionPixels, 64_000_000)
+  assert.equal(config.maxAdmissionBytes, 50 * 1024 * 1024)
   assert.equal(config.enabled, true)
   assert.equal(normalizeConfig({ enabled: false }).enabled, false)
   assert.equal(normalizeConfig(undefined).enabled, true)
+  assert.equal(normalizeConfig({ longAspectRatio: 2.5 }).longAspectRatio, 2.5)
 })

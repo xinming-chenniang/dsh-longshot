@@ -5,11 +5,12 @@
 
 ## 当前状态
 
-- 版本 **0.1.1**，仓库公开；**2026-11-10 起已发布到 npm**，安装用 `dsh plugin add dsh-longshot`
+- 版本 **0.1.3（本地 dev，未发布；npm 上最新仍是 0.1.2）**，仓库公开；安装用 `dsh plugin add dsh-longshot`
   （GitHub 源 / Release tarball 仍作为备选通道）。
-- 测试：`node --test` → 28/28（`test-fixtures/longshot.mjs` 首次运行生成 1280×12719 长图，
+- 测试：`node --test` → 32/32（`test-fixtures/longshot.mjs` 首次运行生成 1280×12719 长图，
   不依赖本机文件）
-- 定位：只解决「被拒收」（单边 > 8192 / 像素超预算）。「被压糊」不是本插件目标，
+- 定位：解决「被拒收」（DSH 0.3.0-rc.4：单边 > 65535 / 像素 > 64M / 字节 > 50 MiB）与
+  「竖向超长截图被压糊」（高 ≥ 宽 × 3 且超直通预算）；**普通照片一律不切**。「被压糊」不是本插件目标，
   那件事交给 [`dsh-image-tiler`](https://github.com/Ssrs-Pro-Max/dsh-image-tiler)。
 
 ## 硬规则

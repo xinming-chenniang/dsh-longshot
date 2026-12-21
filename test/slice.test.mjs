@@ -69,11 +69,28 @@ test('非法输入返回 null', () => {
   assert.equal(planSlices(-1, -1), null)
 })
 
-test('needsSplit 只对超限图为真', () => {
+test('needsSplit：普通照片不切（回归：1920x2560 竖图曾被切成 2184 + 424 两片）', () => {
+  assert.equal(needsSplit(1920, 2560, 944_633), false) // 3:4；超直通预算，但 DSH 会接受并归一化
+  assert.equal(needsSplit(4032, 3024, 3_000_000), false) // 4:3 手机原图
+  assert.equal(needsSplit(8000, 8000, 1_000_000), false) // 64M 像素 = 准入上限，不超；方图不切
   assert.equal(needsSplit(1440, 900, 200_000), false)
-  assert.equal(needsSplit(1280, 12719, 1_800_000), true) // 单边超 8192
-  assert.equal(needsSplit(8000, 8000, 1_000_000), true) // 6400 万像素 = 上限，不超；但 8000x8000=64,000,000 恰好等于
-  assert.equal(needsSplit(8192, 8192, 1_000_000), true) // 67M 像素
-  assert.equal(needsSplit(1000, 1000, 21 * 1024 * 1024), true) // 字节超 20 MiB
-  assert.equal(needsSplit(1000, 1000, 1000), false)
+})
+
+test('needsSplit：竖向超长截图仍切（保清晰）', () => {
+  assert.equal(needsSplit(1080, 20000, 1_800_000), true) // 高宽比 18.5，超直通预算
+  assert.equal(needsSplit(1280, 12719, 1_800_000), true) // 高宽比 9.9
+  assert.equal(needsSplit(1200, 3600, 500_000), true) // 恰好 3 倍高（4.32M 像素，超直通预算）
+  assert.equal(needsSplit(1200, 3580, 500_000), false) // 2.98 倍：按普通图交给 DSH
+})
+
+test('needsSplit：会被 DSH 准入拒收的图必切', () => {
+  assert.equal(needsSplit(8001, 8001, 1_000_000), true) // 64,016,001 像素 > 64M
+  assert.equal(needsSplit(65_536, 100, 1_000), true) // 单边 > 65535
+  assert.equal(needsSplit(1000, 1000, 51 * 1024 * 1024), true) // 字节 > 50 MiB
+  assert.equal(needsSplit(1000, 1000, 49 * 1024 * 1024), false) // < 50 MiB：不切（modern DSH 接受）
+})
+
+test('needsSplit：longAspectRatio 可配置', () => {
+  assert.equal(needsSplit(1200, 3580, 500_000, { longAspectRatio: 2.9 }), true)
+  assert.equal(needsSplit(1200, 3580, 500_000, { longAspectRatio: 3 }), false)
 })

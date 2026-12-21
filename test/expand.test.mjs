@@ -53,6 +53,22 @@ test('合规小图原样透传（对象引用都不变，零解码）', async ()
   assert.equal(events.length, 0)
 })
 
+test('普通竖图超直通预算也不切：原样透传（回归：1920x2560 曾被切成两片）', async () => {
+  // 缩小版 3:4 竖图 + 收紧的直通预算，等价于默认阈值下的 1920x2560 普通照片。
+  const width = 400
+  const height = 520
+  const png = PNG.sync.write(
+    { width, height, data: Buffer.alloc(width * height * 4, 180) },
+    { colorType: 6, deflateLevel: 1 },
+  )
+  const { events, log } = collector()
+  const part = { type: 'image', mediaType: 'image/png', data: png.toString('base64'), name: 'photo.png' }
+  const out = await expandContent([part], { maxPixels: 100_000, maxDimension: 1000 }, log)
+  assert.equal(out.length, 1)
+  assert.equal(out[0], part)
+  assert.equal(events.length, 0)
+})
+
 test('图文混排时切片插在原位，文本顺序不变', async () => {
   const content = [
     { type: 'text', text: '前' },
