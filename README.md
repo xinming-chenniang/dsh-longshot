@@ -8,7 +8,7 @@
 
 `dsh-longshot` splits over-long screenshots (and images DSH would reject) into DSH-acceptable slices before prompt admission. Ordinary photos are passed through untouched.
 Pure JS (`jpeg-js` + `pngjs`), overlapping slices avoid cutting a line of text; no native dependencies.
-Install: `dsh plugin add dsh-longshot` (npm) — or `dsh plugin add github:xinming-chenniang/dsh-longshot`.
+Install: `dsh plugin --profile desktop add dsh-longshot` (npm) — or `dsh plugin --profile desktop add github:xinming-chenniang/dsh-longshot`. 桌面版默认 profile 是 `desktop`，自建 profile 换成自己的名字；先关 DSH 再装。
 Tests: `node --test` (32). Limits: JPEG/PNG only, width ≤ 8192, max 18 slices per message.
 
 > If it helps, a ⭐ star is appreciated. Bugs and requests: [open an issue](https://github.com/xinming-chenniang/dsh-longshot/issues) or email xinming-chenniang@qq.com.
@@ -70,16 +70,16 @@ DSH 的图片准入（`@deepseek-ai/dsh-attachment-local`，0.3.0-rc.4 默认值
 ### 方式一：npm（推荐）
 
 ```sh
-dsh plugin add dsh-longshot
+dsh plugin --profile desktop add dsh-longshot
 ```
 
 ### 方式二：GitHub 源
 
 ```sh
-dsh plugin add github:xinming-chenniang/dsh-longshot
+dsh plugin --profile desktop add github:xinming-chenniang/dsh-longshot
 ```
 
-`dsh plugin add` 接受包名、Git 地址、tarball 或本地绝对路径。也可以从
+`dsh plugin --profile <名字> add` 接受包名、Git 地址、tarball 或本地绝对路径（`--profile` 必填，不写会报 `required option '--profile <name>' not specified`）。也可以从
 [Release 资产](https://github.com/xinming-chenniang/dsh-longshot/releases) 的
 `dsh-longshot-0.1.1.tgz` 安装。
 
