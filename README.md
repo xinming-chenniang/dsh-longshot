@@ -158,7 +158,8 @@ pnpm install          # 只装 jpeg-js + pngjs，纯 JS，无编译
 | `0.3.0-rc.4` | 2026-12-21 核实：准入默认值改为单边 65535 / 64M 像素 / 50 MiB，归一化预算仍是 4,194,304 像素 / 8192 / 4 MiB；`admitPromptContent()` 仍在原型上；`node --test` 32/32。1920×2560 合成 JPEG 端到端：修复前 2 片（1920×2184 + 1920×424），修复后 1 张原样透传 |
 | `0.2.1-rc.5` | 2026-10-31 核实：`ctx.attachments.admitPromptContent()` 仍在 `AttachmentStore` 原型上、签名未变（解 `app.asar` 只读核实）；`node --test` 28/28。**未在本版真机拖图** |
 | `0.2.1-rc.2` | 已测：host entry active；`node --test` 28/28 |
-| 其他版本 | 未测；`package.json` 只声明 `engines.dsh >= 0.2.0-rc.2` |
+| `0.4.0-rc.1` | 2026-12-27 核对：升级指南 0.4 三节无相关接口变更（`admitPromptContent()` 仍在原型上）；`engines` 上界放宽到 `<0.5.0-0`；`node --test` 32/32 |
+| 其他版本 | 未测；`package.json` 声明 `engines.dsh >= 0.2.0-rc.2 <0.5.0-0` |
 
 ## 已知限制
 
